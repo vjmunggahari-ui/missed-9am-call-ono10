@@ -20,7 +20,10 @@ def verify_written(path: str) -> None:
     if not 1 <= len(line) <= 120:
         raise ValueError(f"{path}: line length {len(line)} outside 1-120")
     if line != LINE:
-        raise ValueError(f"{path}: written line does not match intended line")
+        raise ValueError(
+            f"{path}: written line does not match intended line "
+            f"(expected length {len(LINE)}, actual length {len(line)})"
+        )
 
 
 def main() -> None:
